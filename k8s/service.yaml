@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: e2e-a2b-check-1202-sandbox-e2e-app5-a2b
+  namespace: colossus-e2e-a2b-check-1202-sandbox-e2e-app5-a2b
+  labels:
+    app: e2e-a2b-check-1202-sandbox-e2e-app5-a2b
+    managed-by: colossus
+spec:
+  type: ClusterIP
+  selector:
+    app: e2e-a2b-check-1202-sandbox-e2e-app5-a2b
+  ports:
+    - port: 80
+      targetPort: 80
