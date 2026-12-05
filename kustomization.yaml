@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: colossus-e2e-a2b-check-1202-sandbox-e2e-app5-a2b
+resources:
+  - k8s/deployment.yaml
+  - k8s/service.yaml
+images:
+  - name: ubuntu:30500/e2e-a2b-check-1202-sandbox-e2e-app5-a2b
+    digest: ubuntu:30500/e2e-a2b-check-1202-sandbox-e2e-app5-a2b@sha256:da51717e63f28559ed14ce15d437f78f1f8b2c3d9b0e8791bcbbdebf0dcbc58d
+# Redeploy:  kubectl apply -k . (re-applies this exact image)
+# Rebuild:   re-trigger the deploy pipeline for branch sandbox/e2e-app5-a2b in Colossus
