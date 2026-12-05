@@ -8,11 +8,7 @@ metadata:
     managed-by: colossus
 spec:
   replicas: 1
-  # Recreate (NOT the default RollingUpdate): the per-project namespace has a hard
-  # memory ResourceQuota. A RollingUpdate creates the new pod before terminating the
-  # old one, transiently needing 2x the pod's memory — which the quota denies, so the
-  # rollout stalls with ProgressDeadlineExceeded. Kill-before-create is correct for a
-  # single-replica staging app (a few seconds of downtime is acceptable).
+  # Recreate: namespace memory ResourceQuota cannot fit 2 pods during a RollingUpdate.
   strategy:
     type: Recreate
   selector:
@@ -23,10 +19,21 @@ spec:
       labels:
         app: e2e-a2b-check-1202-sandbox-e2e-app5-a2b
     spec:
+      # Image is built on buildkitd-amd64 (single-arch) — keep it off arm64 nodes.
+      nodeSelector:
+        kubernetes.io/arch: amd64
       containers:
         - name: app
           image: ubuntu:30500/e2e-a2b-check-1202-sandbox-e2e-app5-a2b:sandbox-e2e-app5-a2b
           imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 10
           envFrom:
             - secretRef:
                 name: app-secrets
