@@ -6,6 +6,6 @@ resources:
   - k8s/service.yaml
 images:
   - name: ubuntu:30500/e2e-a2b-check-1202-sandbox-e2e-app5-a2b
-    digest: sha256:f83d2b9a5c43ebc377157c8d2d47ab4b68a687050dbfd4b6f632091d744239d3
+    digest: ubuntu:30500/e2e-a2b-check-1202-sandbox-e2e-app5-a2b@sha256:da51717e63f28559ed14ce15d437f78f1f8b2c3d9b0e8791bcbbdebf0dcbc58d
 # Redeploy:  kubectl apply -k . (re-applies this exact image)
 # Rebuild:   re-trigger the deploy pipeline for branch sandbox/e2e-app5-a2b in Colossus
